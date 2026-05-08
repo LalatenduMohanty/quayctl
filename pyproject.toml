@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quay-sec-tools"
+version = "0.1.0"
+description = "Security analysis tools for Quay.io container images"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+
+[project.urls]
+Repository = "https://github.com/LalatenduMohanty/quay-sec-tools"
+Issues = "https://github.com/LalatenduMohanty/quay-sec-tools/issues"
+
+[project.scripts]
+quay-cve-diff = "quay_cve_diff:main"
+quay-vuln-report = "quay_vuln_report:main"
+quay-list-builds = "quay_list_builds:main"
+
+[tool.hatch.build.targets.wheel.force-include]
+"quay_cve_diff.py" = "quay_cve_diff.py"
+"quay_vuln_report.py" = "quay_vuln_report.py"
+"quay_list_builds.py" = "quay_list_builds.py"
+
+[tool.hatch.envs.lint]
+detached = true
+dependencies = ["ruff>=0.4"]
+
+[tool.hatch.envs.lint.scripts]
+check = "ruff check {args:.}"
+fix = "ruff check --fix {args:.}"
+format = "ruff format --check {args:.}"
+format-fix = "ruff format {args:.}"
+all = ["check", "format"]
+
+[tool.hatch.envs.test]
+detached = true
+dependencies = ["pytest>=8.0"]
+
+[tool.hatch.envs.test.scripts]
+run = "pytest {args:tests/}"
+
+[tool.hatch.envs.type]
+detached = true
+dependencies = ["mypy>=1.10"]
+
+[tool.hatch.envs.type.scripts]
+check = "mypy {args:quayctllib/ quay_cve_diff.py quay_vuln_report.py quay_list_builds.py}"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
